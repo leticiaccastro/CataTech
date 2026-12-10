@@ -1,125 +1,158 @@
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
+
 from database import get_db
 from models import PontoDescarte as PontoModel
 from models import Regiao as RegiaoModel
 
-
 router = APIRouter(prefix="/pontos_descarte", tags=["pontos_descarte"])
 
-class Regiao(BaseModel):
+
+# ---------- Schemas (o que entra e o que sai da API) ----------
+
+class RegiaoOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
     nome: str
 
-class Ponto(BaseModel):
+
+class PontoBase(BaseModel):
+    nome: str = Field(min_length=2, max_length=150)
+    endereco: str = Field(min_length=5, max_length=255)
+    regiao_id: int
+    tipos_aceitos: str = Field(min_length=3)
+    horario: str = Field(default="Não informado pela fonte", max_length=150)
+    contato: str = Field(default="Não informado pela fonte", max_length=100)
+
+
+class PontoCreate(PontoBase):
+    pass
+
+
+class PontoUpdate(PontoBase):
+    pass
+
+
+# Sem as validações de tamanho: o que já está no banco sempre pode ser lido
+class PontoOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
     nome: str
     endereco: str
     regiao_id: int
     tipos_aceitos: str
     horario: str
     contato: str
+    regiao: RegiaoOut
 
-class PontoCreate(BaseModel):
-    nome: str
-    endereco: str
-    regiao_id: int
-    tipos_aceitos: str
-    horario: str
-    contato: str
 
-class PontoUpdate(BaseModel):
-    nome: str
-    endereco: str
-    regiao_id: int
-    tipos_aceitos: str
-    horario: str
-    contato: str
+# ---------- Funções auxiliares ----------
 
-def get_or_404(ponto_id: int, db: Session) -> Ponto:
+def get_or_404(ponto_id: int, db: Session) -> PontoModel:
     p = db.query(PontoModel).filter(PontoModel.id == ponto_id).first()
     if not p:
         raise HTTPException(status_code=404, detail="Ponto de descarte não encontrado")
     return p
 
+
+def checar_regiao(regiao_id: int, db: Session) -> None:
+    if not db.query(RegiaoModel).filter(RegiaoModel.id == regiao_id).first():
+        raise HTTPException(status_code=404, detail="Região não encontrada")
+
+
+# ---------- Rotas ----------
+
 @router.get(
     "/",
-    tags=["pontos_descarte"],
+    response_model=list[PontoOut],
     summary="Lista os pontos de descarte",
-    description="Lista todos os pontos registrados ou filtra por região",
+    description="Lista todos os pontos registrados ou filtra por região (?regiao_id=1)",
     responses={200: {"description": "Listagem concluída"}},
 )
 def listar(regiao_id: int | None = None, db: Session = Depends(get_db)):
     query = db.query(PontoModel)
     if regiao_id is not None:
         query = query.filter(PontoModel.regiao_id == regiao_id)
-    return query.all()
+    return query.order_by(PontoModel.nome).all()
 
-@router.get("/regioes",
-            tags=["regioes"],
-            summary="Lista das regiões administrativas",
-            description="Lista todos as regiões administrativas registradas",
-            responses={200: {"description": "Listagem concluída"}})
+
+# Precisa vir ANTES de "/{ponto_id}", senão "regioes" seria lido como um ID
+@router.get(
+    "/regioes",
+    tags=["regioes"],
+    response_model=list[RegiaoOut],
+    summary="Lista das regiões administrativas",
+    description="Lista todas as regiões administrativas registradas",
+    responses={200: {"description": "Listagem concluída"}},
+)
 def listar_regioes(db: Session = Depends(get_db)):
-    return db.query(RegiaoModel).all()
+    return db.query(RegiaoModel).order_by(RegiaoModel.nome).all()
 
-@router.get("/{ponto_id}", 
-            tags=['pontos_descarte'],
-            summary='Busca o ponto pelo ID',
-            description='Digite o ID do ponto para encontrar suas informações', 
-            responses={
-                200: {'description': 'Busca concluída!'},
-                404: {'description': 'Ponto não encontrado. Verifique se o ID está correto'},
-            })
+
+@router.get(
+    "/{ponto_id}",
+    response_model=PontoOut,
+    summary="Busca o ponto pelo ID",
+    description="Digite o ID do ponto para encontrar suas informações",
+    responses={
+        200: {"description": "Busca concluída!"},
+        404: {"description": "Ponto não encontrado. Verifique se o ID está correto"},
+    },
+)
 def buscar(ponto_id: int, db: Session = Depends(get_db)):
     return get_or_404(ponto_id, db)
 
-@router.post("/", 
-            status_code=201,
-            tags=['pontos_descarte'],
-            summary='Registrar ponto de descarte',
-            description='Registre um ponto de descarte com seu nome, endereço, região, tipo de lixo aceito, horario e contato', 
-            responses={
-                201: {'description': 'Ponto de coleta criado e adicionado!'},
-            })
-def criar(dados: PontoCreate, db: Session = Depends(get_db)):
-    novo = Ponto(**dados.model_dump())
-    dados_ponto= novo.model_dump() 
-    novo_ponto_db = PontoModel(**dados_ponto)
-    if not Regiao:
-        raise HTTPException(status_code=404, detail='Região não encontrada')
-    db.add(novo_ponto_db)
-    db.commit()
-    db.refresh(novo_ponto_db)
-    return novo_ponto_db
 
-@router.put("/{ponto_id}",
-            tags=['pontos_descarte'],
-            summary='Atualizar ponto',
-            description='Atualize o ponto por inteiro', 
-            responses={
-                200: {'description': 'Atualização feita'},
-                404: {'description': 'Ponto não encontrado. Verifique se o ID está correto'},
-            })
+@router.post(
+    "/",
+    status_code=201,
+    response_model=PontoOut,
+    summary="Registrar ponto de descarte",
+    description="Registre um ponto de descarte com nome, endereço, região, tipos aceitos, horário e contato",
+    responses={
+        201: {"description": "Ponto de coleta criado e adicionado!"},
+        404: {"description": "Região não encontrada"},
+    },
+)
+def criar(dados: PontoCreate, db: Session = Depends(get_db)):
+    checar_regiao(dados.regiao_id, db)
+    novo = PontoModel(**dados.model_dump())
+    db.add(novo)
+    db.commit()
+    db.refresh(novo)
+    return novo
+
+
+@router.put(
+    "/{ponto_id}",
+    response_model=PontoOut,
+    summary="Atualizar ponto",
+    description="Atualize o ponto por inteiro",
+    responses={
+        200: {"description": "Atualização feita"},
+        404: {"description": "Ponto ou região não encontrados"},
+    },
+)
 def atualizar(ponto_id: int, dados: PontoUpdate, db: Session = Depends(get_db)):
     p = get_or_404(ponto_id, db)
-    if dados.nome is not None: p.nome = dados.nome
-    if dados.endereco is not None: p.endereco = dados.endereco
-    if dados.tipos_aceitos is not None: p.tipos_aceitos = dados.tipos_aceitos
-    if dados.horario is not None: p.horario = dados.horario
-    if dados.contato is not None: p.contato = dados.contato
-    if dados.regiao_id is not None: p.regiao_id = dados.regiao_id
+    checar_regiao(dados.regiao_id, db)
+    for campo, valor in dados.model_dump().items():
+        setattr(p, campo, valor)
     db.commit()
     db.refresh(p)
     return p
 
-@router.delete("/{ponto_id}",
-               tags=['pontos_descarte'],
-                summary='Excluir ponto',
-                description='Digite o ID correto do ponto e confirme a exclusão', 
-                responses={
-                    200: {'description': 'Ponto de descarte excluído'},
-                    404: {'description': 'Ponto não encontrado. Verifique se o ID está correto'},
-                })
+
+@router.delete(
+    "/{ponto_id}",
+    summary="Excluir ponto",
+    description="Digite o ID correto do ponto e confirme a exclusão",
+    responses={
+        200: {"description": "Ponto de descarte excluído"},
+        404: {"description": "Ponto não encontrado. Verifique se o ID está correto"},
+    },
+)
 def deletar(ponto_id: int, db: Session = Depends(get_db)):
     p = get_or_404(ponto_id, db)
     db.delete(p)

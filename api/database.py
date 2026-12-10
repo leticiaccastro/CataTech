@@ -1,30 +1,37 @@
 """
-Conexão com o banco MySQL usando SQLAlchemy.
-Configure a variável DATABASE_URL no arquivo .env.
+Conexão com o banco usando SQLAlchemy.
+
+Por padrão usa SQLite (arquivo catatech.db dentro da pasta api).
+Para usar MySQL, crie um arquivo .env com DATABASE_URL (veja .env.example).
 """
+import os
+from pathlib import Path
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = "sqlite:///./catatech.db"
+PASTA_API = Path(__file__).resolve().parent
 
-if not DATABASE_URL:
-    raise RuntimeError(
-        "DATABASE_URL não foi definida. Copie .env.example para .env "
-        "e configure os dados de acesso ao MySQL."
-    )
+# Carrega o .env se o python-dotenv estiver instalado
+try:
+    from dotenv import load_dotenv
+    load_dotenv(PASTA_API / ".env")
+except ImportError:
+    pass
 
-engine = create_engine(
-    DATABASE_URL, connect_args={"check_same_thread": False}
-)
+# Caminho absoluto: o banco fica sempre na pasta api,
+# não importa de qual pasta o uvicorn foi iniciado.
+DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{PASTA_API / 'catatech.db'}"
 
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine,
-)
+# check_same_thread só existe (e só é necessário) no SQLite
+connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+
+engine = create_engine(DATABASE_URL, connect_args=connect_args)
+
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
+
 
 def get_db():
     db = SessionLocal()

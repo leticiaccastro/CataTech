@@ -389,3 +389,147 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; }
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+/* =========================================================
+   Integração com a API — páginas internas, formulário,
+   carregando / erro
+   ========================================================= */
+
+/* Botões extras */
+.btn--verde { background: var(--verde); color: #fff; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.btn--verde:hover { background: var(--verde-escuro); }
+.btn--verde:disabled { opacity: .6; cursor: wait; transform: none; }
+.btn--contorno { background: #fff; color: var(--texto); border: 1.5px solid var(--borda); cursor: pointer; font: inherit; font-weight: 600; }
+.btn--contorno:hover { border-color: var(--texto-suave); }
+
+/* Topo das páginas internas */
+.page-topo {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+  color: #fff;
+  padding: 3rem 0 2.5rem;
+}
+.page-topo h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.page-topo p { margin: 0; opacity: .9; max-width: 640px; }
+
+/* Carregando */
+.carregando {
+  grid-column: 1 / -1;
+  list-style: none;
+  height: 120px;
+  border-radius: var(--raio);
+  background: linear-gradient(90deg, var(--fundo-claro) 25%, #e9efeb 50%, var(--fundo-claro) 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.2s linear infinite;
+}
+@keyframes brilho { to { background-position: -200% 0; } }
+
+/* Erro de conexão com a API */
+.erro-api {
+  grid-column: 1 / -1;
+  list-style: none;
+  padding: 1.5rem;
+  border-radius: var(--raio);
+  background: #fdf0ef;
+  border: 1px solid #f2c9c5;
+  color: var(--vermelho);
+}
+.erro-api p { color: var(--texto); margin: .4rem 0 1rem; }
+.erro-api code { background: #fff; padding: .1em .4em; border-radius: 4px; }
+.erro-api .btn-mapa { border-radius: 8px; padding: .6em 1.2em; font: inherit; font-weight: 600; cursor: pointer; }
+
+.ponto__info a { color: var(--verde); }
+
+/* Página de cadastro */
+.painel { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+
+.form-card {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.8rem;
+  box-shadow: var(--sombra);
+  position: sticky; top: 90px;
+}
+.form-card h2 { color: var(--azul); font-size: 1.3rem; }
+
+.campo { display: block; margin-bottom: 1rem; }
+.campo span { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .35rem; color: var(--azul); }
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: .75rem .9rem;
+  font: inherit;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  background: #fff;
+  resize: vertical;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(15,123,75,.15);
+}
+.campo-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-erro {
+  background: #fdf0ef; color: var(--vermelho);
+  padding: .7rem 1rem; border-radius: 8px; font-size: .92rem;
+}
+.form-acoes { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+.gerenciar__topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.gerenciar__topo h2 { color: var(--azul); font-size: 1.3rem; margin: 0; }
+.gerenciar__topo input {
+  padding: .6rem .9rem; font: inherit;
+  border: 1.5px solid var(--borda); border-radius: 10px; min-width: 180px;
+}
+.badge {
+  display: inline-block; vertical-align: middle;
+  background: var(--verde-claro); color: var(--verde-escuro);
+  font-size: .8rem; padding: .15em .6em; border-radius: 999px;
+}
+
+.lista-admin { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.lista-admin__vazio { color: var(--texto-suave); padding: 1rem; text-align: center; }
+.item-admin {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: #fff; border: 1px solid var(--borda); border-radius: 10px;
+  padding: .8rem 1rem;
+}
+.item-admin--editando { border-color: var(--amarelo); background: #fffbea; }
+.item-admin__info { min-width: 0; }
+.item-admin__info strong { display: block; color: var(--azul); }
+.item-admin__info span { display: block; font-size: .85rem; color: var(--texto-suave); }
+.item-admin__acoes { display: flex; gap: .4rem; flex-shrink: 0; }
+.btn-mini {
+  font: inherit; font-size: .82rem; font-weight: 600;
+  padding: .4em .8em; border-radius: 6px; cursor: pointer;
+  background: #fff; color: var(--verde); border: 1.5px solid var(--verde);
+}
+.btn-mini:hover { background: var(--verde-claro); }
+.btn-mini--perigo { color: var(--vermelho); border-color: var(--vermelho); }
+.btn-mini--perigo:hover { background: #fdf0ef; }
+.btn-mini[data-confirmar="sim"] { background: var(--vermelho); color: #fff; }
+
+/* Página Sobre */
+.texto-corrido h2 { color: var(--azul); font-size: 1.35rem; margin-top: 2rem; }
+.texto-corrido h2:first-child { margin-top: 0; }
+.texto-corrido ul { padding-left: 1.2rem; }
+.texto-corrido .btn { margin-top: 1.5rem; }
+
+.toast--erro { background: var(--vermelho); }
+
+@media (max-width: 900px) {
+  .painel { grid-template-columns: 1fr; }
+  .form-card { position: static; }
+}
+@media (max-width: 520px) {
+  .campo-duplo { grid-template-columns: 1fr; }
+  .item-admin { flex-direction: column; align-items: flex-start; }
+}
+
+/* Garante que elementos com o atributo hidden fiquem escondidos
+   mesmo quando uma classe define display (ex.: .btn) */
+[hidden] { display: none !important; }

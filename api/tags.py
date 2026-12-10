@@ -1,6 +1,10 @@
 tags_metadata = [
     {
-        'name': 'Pontos de Descarte',
-        'description': 'CataTech é um localizador de ponto de coleta de lixo eletrônico rápido e fácil de usar.',
+        "name": "pontos_descarte",
+        "description": "Pontos de coleta de lixo eletrônico: listar, buscar, cadastrar, editar e excluir.",
+    },
+    {
+        "name": "regioes",
+        "description": "Regiões administrativas do DF.",
     },
 ]

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CataTech | Pontos de coleta de lixo eletrônico em Brasília</title>
   <meta name="description" content="Encontre pontos de entrega voluntária (PEVs) de lixo eletrônico em Brasília e no Distrito Federal.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -28,6 +27,8 @@
         <a href="#o-que-descartar">O que descartar</a>
         <a href="#coleta-domiciliar">Coleta em casa</a>
         <a href="#duvidas">Dúvidas</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="sobre.html">Sobre</a>
       </nav>
     </div>
   </header>
@@ -87,9 +88,9 @@
         </label>
 
         <label class="campo-select">
-          <span class="sr-only">Filtrar por tipo de local</span>
-          <select id="filtroTipo">
-            <option value="">Todos os tipos</option>
+          <span class="sr-only">Filtrar pelo que você quer descartar</span>
+          <select id="filtroMaterial">
+            <option value="">Qualquer material</option>
           </select>
         </label>
       </div>
@@ -97,7 +98,7 @@
       <p class="resultado-contagem" id="contagem" aria-live="polite"></p>
 
       <div class="grade-pontos" id="listaPontos">
-        <!-- Cards gerados pelo script.js -->
+        <!-- Cards gerados pelo js/listar_pontos.js com dados da API -->
       </div>
 
       <p class="sem-resultado" id="semResultado" hidden>
@@ -105,7 +106,7 @@
       </p>
 
       <div class="aviso">
-        <strong>Atenção:</strong> esta lista traz alguns pontos de exemplo, reunidos a partir de notícias públicas.
+        <strong>Atenção:</strong> os pontos desta lista vêm do banco de dados do CataTech.
         Endereços e horários podem mudar. Antes de sair de casa, confira a lista completa e atualizada no site da
         <a href="https://www.sema.df.gov.br/pontos-de-coleta" target="_blank" rel="noopener">Secretaria do Meio Ambiente do DF (Sema-DF)</a>.
       </div>
@@ -212,7 +213,7 @@
   <footer class="rodape">
     <div class="container rodape__inner">
       <div>
-        <p class="logo logo--rodape"><span class="logo__icone" aria-hidden="true">♻</span> Descarte<strong>Certo</strong> DF</p>
+        <p class="logo logo--rodape"><span class="logo__icone" aria-hidden="true">♻</span> Cata<strong>Tech</strong></p>
         <p class="rodape__nota">
           Site informativo independente, sem vínculo com o Governo do Distrito Federal.
           Informações reunidas de fontes públicas.
@@ -227,250 +228,13 @@
         </ul>
       </div>
     </div>
-    <p class="rodape__copy">© <span id="ano"></span> Descarte Certo DF</p>
+    <p class="rodape__copy">© <span id="ano"></span> CataTech</p>
   </footer>
 
   <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo">↑</button>
 
-  <script src="script.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/listar_pontos.js"></script>
 </body>
 </html>
-=======
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CataTech | Pontos de coleta de lixo eletrônico em Brasília</title>
-  <meta name="description" content="Encontre pontos de entrega voluntária (PEVs) de lixo eletrônico em Brasília e no Distrito Federal.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <!-- ===== CABEÇALHO ===== -->
-  <header class="topo">
-    <div class="container topo__inner">
-      <a href="#inicio" class="logo">
-        <span class="logo__icone" aria-hidden="true">♻</span>
-        <span class="logo__texto">Cata<strong>Tech</strong></span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="menu" id="menu">
-        <a href="#inicio">Início</a>
-        <a href="#pontos">Pontos de coleta</a>
-        <a href="#o-que-descartar">O que descartar</a>
-        <a href="#coleta-domiciliar">Coleta em casa</a>
-        <a href="#duvidas">Dúvidas</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ===== BANNER ===== -->
-  <section class="hero" id="inicio">
-    <div class="container hero__inner">
-      <div class="hero__texto">
-        <p class="hero__selo">Brasília · Distrito Federal</p>
-        <h1>Pontos de coleta de lixo eletrônico</h1>
-        <p class="hero__sub">
-          Celulares, computadores, cabos, carregadores e eletrodomésticos não vão para o lixo comum.
-          Encontre o Ponto de Entrega Voluntária (PEV) mais perto de você e faça o descarte gratuito e correto.
-        </p>
-        <div class="hero__botoes">
-          <a href="#pontos" class="btn btn--primario">Encontrar um ponto</a>
-          <a href="#o-que-descartar" class="btn btn--secundario">O que posso descartar?</a>
-        </div>
-      </div>
-
-      <div class="hero__numeros">
-        <div class="numero">
-          <span class="numero__valor" data-contador="120">0</span>
-          <span class="numero__rotulo">PEVs no DF<br><small>(aprox.)</small></span>
-        </div>
-        <div class="numero">
-          <span class="numero__valor" data-contador="558">0</span>
-          <span class="numero__rotulo">toneladas recolhidas<br><small>em 2025</small></span>
-        </div>
-        <div class="numero">
-          <span class="numero__valor" data-contador="30" data-sufixo=" kg">0</span>
-          <span class="numero__rotulo">acima disso,<br><small>coleta em casa</small></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PONTOS DE COLETA ===== -->
-  <section class="secao" id="pontos">
-    <div class="container">
-      <h2 class="secao__titulo">Pontos de coleta</h2>
-      <p class="secao__intro">
-        Busque pelo nome, endereço ou região administrativa. Clique em <em>Como chegar</em> para abrir o mapa.
-      </p>
-
-      <div class="filtros">
-        <label class="campo-busca">
-          <span class="sr-only">Buscar ponto de coleta</span>
-          <input type="search" id="busca" placeholder="Buscar por nome, endereço ou região…" autocomplete="off">
-        </label>
-
-        <label class="campo-select">
-          <span class="sr-only">Filtrar por região</span>
-          <select id="filtroRegiao">
-            <option value="">Todas as regiões</option>
-          </select>
-        </label>
-
-        <label class="campo-select">
-          <span class="sr-only">Filtrar por tipo de local</span>
-          <select id="filtroTipo">
-            <option value="">Todos os tipos</option>
-          </select>
-        </label>
-      </div>
-
-      <p class="resultado-contagem" id="contagem" aria-live="polite"></p>
-
-      <div class="grade-pontos" id="listaPontos">
-        <!-- Cards gerados pelo script.js -->
-      </div>
-
-      <p class="sem-resultado" id="semResultado" hidden>
-        Nenhum ponto encontrado com esses filtros. Tente outra busca.
-      </p>
-
-      <div class="aviso">
-        <strong>Atenção:</strong> esta lista traz alguns pontos de exemplo, reunidos a partir de notícias públicas.
-        Endereços e horários podem mudar. Antes de sair de casa, confira a lista completa e atualizada no site da
-        <a href="https://www.sema.df.gov.br/pontos-de-coleta" target="_blank" rel="noopener">Secretaria do Meio Ambiente do DF (Sema-DF)</a>.
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== O QUE DESCARTAR ===== -->
-  <section class="secao secao--clara" id="o-que-descartar">
-    <div class="container">
-      <h2 class="secao__titulo">O que posso descartar?</h2>
-      <p class="secao__intro">Os PEVs de eletroeletrônicos recebem equipamentos que funcionam com energia elétrica, pilha ou bateria.</p>
-
-      <div class="duas-colunas">
-        <div class="lista-card lista-card--sim">
-          <h3>✔ Pode levar</h3>
-          <ul>
-            <li>Celulares, tablets e telefones</li>
-            <li>Computadores, notebooks, monitores e impressoras</li>
-            <li>Teclados, mouses, fones de ouvido e caixas de som</li>
-            <li>Cabos, carregadores, adaptadores e cabos de força</li>
-            <li>Baterias de notebook e de nobreak</li>
-            <li>Pequenos eletrodomésticos: liquidificador, ferro, secador, chuveiro elétrico</li>
-            <li>TVs, rádios, videogames e controles</li>
-          </ul>
-        </div>
-
-        <div class="lista-card lista-card--nao">
-          <h3>✖ Não leve ao PEV</h3>
-          <ul>
-            <li>Lixo doméstico e resíduos orgânicos</li>
-            <li>Entulho e móveis</li>
-            <li>Resíduos hospitalares</li>
-            <li>Papel, plástico e vidro (use a coleta seletiva)</li>
-            <li>Lâmpadas, pilhas e baterias comuns, se o ponto não tiver coleta específica</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="subtitulo">Passo a passo</h3>
-      <ol class="passos">
-        <li><span>1</span><strong>Apague seus dados</strong> Faça backup e restaure o aparelho para o padrão de fábrica.</li>
-        <li><span>2</span><strong>Separe os itens</strong> Retire chips e cartões de memória. Junte cabos e acessórios.</li>
-        <li><span>3</span><strong>Escolha o ponto</strong> Use a busca acima e confira as regras do local.</li>
-        <li><span>4</span><strong>Entregue</strong> Deposite no coletor. O material segue para triagem e reciclagem.</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===== COLETA DOMICILIAR ===== -->
-  <section class="secao" id="coleta-domiciliar">
-    <div class="container destaque">
-      <div class="destaque__texto">
-        <h2>Equipamento grande? A coleta pode ser em casa</h2>
-        <p>
-          Para volumes acima de <strong>30 kg</strong> (geladeira, fogão, máquina de lavar, vários computadores),
-          o DF oferece retirada gratuita no endereço. Itens mais leves devem ir, de preferência, para um PEV.
-        </p>
-        <p>O agendamento é feito das 9h às 17h por formulário eletrônico e pode ser confirmado pelo WhatsApp.</p>
-      </div>
-      <div class="destaque__contatos">
-        <a class="contato" href="https://wa.me/556133013584" target="_blank" rel="noopener">
-          <span class="contato__rotulo">WhatsApp (agendamento)</span>
-          <span class="contato__valor">(61) 3301-3584</span>
-        </a>
-        <a class="contato" href="tel:+556135591111">
-          <span class="contato__rotulo">Reciclotech (médio e grande volume)</span>
-          <span class="contato__valor">(61) 3559-1111</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== DÚVIDAS ===== -->
-  <section class="secao secao--clara" id="duvidas">
-    <div class="container container--estreito">
-      <h2 class="secao__titulo">Dúvidas frequentes</h2>
-
-      <div class="faq">
-        <details>
-          <summary>O descarte é pago?</summary>
-          <p>Não. A entrega nos PEVs é gratuita, e a coleta domiciliar para volumes acima de 30 kg também.</p>
-        </details>
-        <details>
-          <summary>Por que não posso jogar no lixo comum?</summary>
-          <p>Eletrônicos têm metais pesados e substâncias tóxicas, como chumbo e mercúrio, que contaminam o solo e a água. Nos pontos de coleta, o material segue para a logística reversa: é triado, reaproveitado ou reciclado.</p>
-        </details>
-        <details>
-          <summary>O que acontece com o aparelho depois?</summary>
-          <p>Os equipamentos passam por triagem. Os que ainda funcionam podem ser consertados e doados para inclusão digital; os demais são desmontados e os materiais voltam para a indústria.</p>
-        </details>
-        <details>
-          <summary>Meus dados ficam seguros?</summary>
-          <p>Por segurança, apague tudo antes de entregar: faça backup, saia das suas contas e restaure o aparelho para o padrão de fábrica. Retire chip e cartão de memória.</p>
-        </details>
-        <details>
-          <summary>Posso levar pilhas e lâmpadas?</summary>
-          <p>Só se o ponto tiver coleta específica para elas. Pilhas e lâmpadas têm sistemas próprios de logística reversa; confira as regras do local antes.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== RODAPÉ ===== -->
-  <footer class="rodape">
-    <div class="container rodape__inner">
-      <div>
-        <p class="logo logo--rodape"><span class="logo__icone" aria-hidden="true">♻</span> Descarte<strong>Certo</strong> DF</p>
-        <p class="rodape__nota">
-          Site informativo independente, sem vínculo com o Governo do Distrito Federal.
-          Informações reunidas de fontes públicas.
-        </p>
-      </div>
-      <div>
-        <p class="rodape__titulo">Fontes oficiais</p>
-        <ul>
-          <li><a href="https://www.sema.df.gov.br/pontos-de-coleta" target="_blank" rel="noopener">Sema-DF – Pontos de coleta</a></li>
-          <li><a href="https://www.slu.df.gov.br" target="_blank" rel="noopener">SLU-DF – Coleta seletiva</a></li>
-          <li><a href="https://www.abree.org.br" target="_blank" rel="noopener">Abree</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="rodape__copy">© <span id="ano"></span> Descarte Certo DF</p>
-  </footer>
-
-  <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo">↑</button>
-
-  <script src="script.js"></script>
-</body>
-</html>
-
->>>>>>> 6f042493f4bc859fb4e0319bf6966cd0cad2a3a5

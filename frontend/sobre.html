@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre | CataTech</title>
+  <meta name="description" content="Encontre pontos de entrega voluntária (PEVs) de lixo eletrônico em Brasília e no Distrito Federal.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icone" aria-hidden="true">♻</span>
+        <span class="logo__texto">Cata<strong>Tech</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="index.html">Início</a>
+        <a href="index.html#pontos">Pontos de coleta</a>
+        <a href="index.html#o-que-descartar">O que descartar</a>
+        <a href="index.html#duvidas">Dúvidas</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="sobre.html" class="ativo">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-topo">
+    <div class="container">
+      <h1>Sobre o CataTech</h1>
+      <p>Um localizador rápido de pontos de coleta de lixo eletrônico no Distrito Federal.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container container--estreito texto-corrido">
+      <h2>Por que existe</h2>
+      <p>
+        Celulares, computadores, cabos e pilhas têm metais pesados e outras substâncias que contaminam o solo e a água
+        quando vão para o lixo comum. O DF tem dezenas de pontos de entrega voluntária (PEVs), mas encontrar o mais perto
+        de casa nem sempre é fácil. O CataTech junta esses pontos num só lugar, com busca por nome, região e tipo de material.
+      </p>
+
+      <h2>Como funciona</h2>
+      <ul>
+        <li><strong>Front-end:</strong> HTML, CSS e JavaScript puro.</li>
+        <li><strong>Back-end:</strong> API em Python com FastAPI.</li>
+        <li><strong>Banco de dados:</strong> SQLite com SQLAlchemy (pode ser trocado por MySQL).</li>
+      </ul>
+      <p>
+        A documentação interativa da API fica em <a href="/docs">/docs</a> quando o servidor está rodando.
+      </p>
+
+      <h2>Fontes</h2>
+      <p>
+        Os dados são reunidos de fontes públicas e podem mudar. Para a lista oficial e atualizada, consulte a
+        <a href="https://www.sema.df.gov.br/pontos-de-coleta" target="_blank" rel="noopener">Secretaria do Meio Ambiente do DF (Sema-DF)</a>.
+      </p>
+
+      <a href="index.html#pontos" class="btn btn--verde">Encontrar um ponto</a>
+    </div>
+  </section>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <div class="container rodape__inner">
+      <div>
+        <p class="logo logo--rodape"><span class="logo__icone" aria-hidden="true">♻</span> Cata<strong>Tech</strong></p>
+        <p class="rodape__nota">
+          Site informativo independente, sem vínculo com o Governo do Distrito Federal.
+          Informações reunidas de fontes públicas.
+        </p>
+      </div>
+      <div>
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul>
+          <li><a href="https://www.sema.df.gov.br/pontos-de-coleta" target="_blank" rel="noopener">Sema-DF – Pontos de coleta</a></li>
+          <li><a href="https://www.slu.df.gov.br" target="_blank" rel="noopener">SLU-DF – Coleta seletiva</a></li>
+          <li><a href="https://www.abree.org.br" target="_blank" rel="noopener">Abree</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape__copy">© <span id="ano"></span> CataTech</p>
+  </footer>
+
+  <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo">↑</button>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

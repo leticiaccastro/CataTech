@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar ponto | CataTech</title>
+  <meta name="description" content="Encontre pontos de entrega voluntária (PEVs) de lixo eletrônico em Brasília e no Distrito Federal.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icone" aria-hidden="true">♻</span>
+        <span class="logo__texto">Cata<strong>Tech</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="index.html">Início</a>
+        <a href="index.html#pontos">Pontos de coleta</a>
+        <a href="index.html#o-que-descartar">O que descartar</a>
+        <a href="index.html#duvidas">Dúvidas</a>
+        <a href="cadastrar_ponto.html" class="ativo">Cadastrar ponto</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-topo">
+    <div class="container">
+      <h1>Cadastrar ponto de coleta</h1>
+      <p>Adicione um novo ponto de descarte de lixo eletrônico ou edite os pontos que já estão na lista.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container painel">
+
+      <!-- ===== FORMULÁRIO ===== -->
+      <form class="form-card" id="formPonto" novalidate>
+        <h2 id="tituloForm">Novo ponto</h2>
+        <input type="hidden" id="pontoId">
+
+        <label class="campo">
+          <span>Nome do local *</span>
+          <input type="text" id="nome" required minlength="2" maxlength="150" placeholder="Ex.: Sesc Guará">
+        </label>
+
+        <label class="campo">
+          <span>Endereço *</span>
+          <input type="text" id="endereco" required minlength="5" maxlength="255" placeholder="Ex.: QE 04, Área Especial A – Guará I">
+        </label>
+
+        <label class="campo">
+          <span>Região administrativa *</span>
+          <select id="regiao" required>
+            <option value="">Carregando regiões…</option>
+          </select>
+        </label>
+
+        <label class="campo">
+          <span>O que o ponto aceita *</span>
+          <textarea id="tiposAceitos" required minlength="3" rows="3" placeholder="Ex.: celulares, notebooks, cabos, pilhas e baterias"></textarea>
+        </label>
+
+        <div class="campo-duplo">
+          <label class="campo">
+            <span>Horário</span>
+            <input type="text" id="horario" maxlength="150" placeholder="Ex.: Seg. a sex., 8h às 18h">
+          </label>
+          <label class="campo">
+            <span>Contato</span>
+            <input type="text" id="contato" maxlength="100" placeholder="Ex.: (61) 3333-4444">
+          </label>
+        </div>
+
+        <p class="form-erro" id="formErro" role="alert" hidden></p>
+
+        <div class="form-acoes">
+          <button type="submit" class="btn btn--verde" id="btnSalvar">Cadastrar ponto</button>
+          <button type="button" class="btn btn--contorno" id="btnCancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <!-- ===== LISTA PARA GERENCIAR ===== -->
+      <div class="gerenciar">
+        <div class="gerenciar__topo">
+          <h2>Pontos cadastrados <span class="badge" id="totalPontos">0</span></h2>
+          <input type="search" id="buscaAdmin" placeholder="Filtrar…" aria-label="Filtrar pontos cadastrados">
+        </div>
+        <ul class="lista-admin" id="listaAdmin">
+          <li class="carregando" aria-hidden="true"></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <div class="container rodape__inner">
+      <div>
+        <p class="logo logo--rodape"><span class="logo__icone" aria-hidden="true">♻</span> Cata<strong>Tech</strong></p>
+        <p class="rodape__nota">
+          Site informativo independente, sem vínculo com o Governo do Distrito Federal.
+          Informações reunidas de fontes públicas.
+        </p>
+      </div>
+      <div>
+        <p class="rodape__titulo">Fontes oficiais</p>
+        <ul>
+          <li><a href="https://www.sema.df.gov.br/pontos-de-coleta" target="_blank" rel="noopener">Sema-DF – Pontos de coleta</a></li>
+          <li><a href="https://www.slu.df.gov.br" target="_blank" rel="noopener">SLU-DF – Coleta seletiva</a></li>
+          <li><a href="https://www.abree.org.br" target="_blank" rel="noopener">Abree</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape__copy">© <span id="ano"></span> CataTech</p>
+  </footer>
+
+  <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo">↑</button>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cadastrar_ponto.js"></script>
+</body>
+</html>
