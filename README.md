@@ -125,6 +125,17 @@ Exemplo de corpo para POST/PUT:
 ```
 
 Cada ponto retornado pela API vem com a região junto: `"regiao": {"id": 5, "nome": "Guará"}`.
+## Modelo do banco de dados
+
+O banco de dados do sistema foi desenvolvido utilizando SQLAlchemy e é composto por duas tabelas principais: `regioes` e `pontos_descarte`.
+
+A tabela `regioes` armazena o identificador e o nome de cada região administrativa do Distrito Federal.
+
+A tabela `pontos_descarte` armazena os dados dos locais de coleta, incluindo identificador, nome, endereço, região, tipos de materiais aceitos, horário de funcionamento e contato.
+
+As duas tabelas possuem um relacionamento de um para muitos (1:N), no qual uma região pode estar associada a vários pontos de coleta. Esse relacionamento é estabelecido pela chave estrangeira `regiao_id`, presente na tabela `pontos_descarte`, que referencia o identificador da tabela `regioes`.
+
+Essa estrutura permite organizar os pontos de coleta por região administrativa, facilitando a consulta e a localização dos locais disponíveis.
 
 ## Usar MySQL em vez de SQLite
 
@@ -149,6 +160,7 @@ frontend/
   js/listar_pontos.js    # lista e filtros da página inicial
   js/cadastrar_ponto.js  # formulário e gerenciamento
 ```
+## Prints da página do site
 <img width="1919" height="911" alt="Captura de tela 2026-12-11 140904" src="https://github.com/user-attachments/assets/7827eb16-6d97-4fe6-8693-a5c1316ab801" />
 <img width="1919" height="906" alt="Captura de tela 2026-12-11 140917" src="https://github.com/user-attachments/assets/c9d45e4a-e5dd-4b10-961b-a4d89b3dafcd" />
 <img width="1917" height="904" alt="Captura de tela 2026-12-11 140931" src="https://github.com/user-attachments/assets/324a6eb4-d0b0-4eee-af2f-4839b0960246" />
