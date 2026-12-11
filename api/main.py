@@ -1,10 +1,7 @@
-from pathlib import Path
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-
-import models  # noqa: F401  (registra as tabelas antes do create_all)
+import models  
 from database import Base, engine
 from popular_banco import popular_banco
 from routers import pontos
