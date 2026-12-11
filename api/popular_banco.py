@@ -2,7 +2,7 @@
 Preenche o banco com as regiões e os pontos de descarte iniciais.
 Só insere se o banco estiver vazio. Pode rodar sozinho: python popular_banco.py
 """
-import models  # noqa: F401
+import models  
 from database import Base, SessionLocal, engine
 from models import PontoDescarte, Regiao
 
