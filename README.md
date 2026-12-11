@@ -85,4 +85,10 @@ frontend/
   js/listar_pontos.js    # lista e filtros da página inicial
   js/cadastrar_ponto.js  # formulário e gerenciamento
 ```
+<img width="1919" height="902" alt="Captura de tela 2026-12-11 140948" src="https://github.com/user-attachments/assets/b947dd85-fd92-4d4c-b72e-651ff84c53be" />
+<img width="1919" height="909" alt="Captura de tela 2026-12-11 140941" src="https://github.com/user-attachments/assets/88991154-eedd-49ae-90be-d606bc770179" />
+<img width="1917" height="904" alt="Captura de tela 2026-12-11 140931" src="https://github.com/user-attachments/assets/324a6eb4-d0b0-4eee-af2f-4839b0960246" />
+<img width="1919" height="906" alt="Captura de tela 2026-12-11 140917" src="https://github.com/user-attachments/assets/c9d45e4a-e5dd-4b10-961b-a4d89b3dafcd" />
+<img width="1919" height="911" alt="Captura de tela 2026-12-11 140904" src="https://github.com/user-attachments/assets/7827eb16-6d97-4fe6-8693-a5c1316ab801" />
+
  
