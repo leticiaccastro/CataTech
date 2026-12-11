@@ -1,5 +1,91 @@
 # CataTech ♻️
+# ♻️ Sistema de Localização de Pontos de Coleta de Lixo Eletrônico no Distrito Federal
 
+## Sobre o projeto
+
+O projeto consiste no desenvolvimento de um site que tem como objetivo facilitar a localização de pontos de coleta de lixo eletrônico no Distrito Federal, incentivando o descarte correto desses materiais e contribuindo para a preservação do meio ambiente.
+
+**Nome da equipe:** [Nome da equipe]
+
+**Nome do sistema:** [Nome do sistema]
+
+### Integrantes e funções
+
+| Integrante | Responsabilidade |
+|---|---|
+| Emilly Alves | Documentação do projeto |
+| Leticia Castro | Desenvolvimento Front-end |
+| David William | Desenvolvimento Back-end |
+| Filipe Farias | Desenvolvimento do Banco de Dados |
+
+## Problema que o sistema resolve
+
+O descarte incorreto de lixo eletrônico é um problema ambiental, pois equipamentos como celulares, pilhas, computadores e outros eletrônicos podem conter materiais prejudiciais ao meio ambiente. Muitas pessoas não sabem onde encontrar locais adequados para realizar esse descarte no Distrito Federal.
+
+O sistema busca facilitar o acesso a essas informações, reunindo dados sobre os pontos de coleta em um único site, tornando a busca mais simples e incentivando práticas sustentáveis.
+
+## Funcionalidades do sistema
+
+### Funcionalidades obrigatórias
+
+- Exibição dos pontos de coleta de lixo eletrônico no Distrito Federal.
+- Apresentação das informações dos locais de coleta.
+- Consulta dos endereços dos pontos disponíveis.
+- Organização das informações para facilitar a navegação do usuário.
+
+### Funcionalidades extras
+
+- Filtro de pontos de coleta por região administrativa.
+- Campo de pesquisa para encontrar locais específicos.
+- Integração com mapas para facilitar a localização.
+- Exibição de horários de funcionamento.
+- Layout responsivo para celulares, tablets e computadores.
+
+*Observação: as funcionalidades extras podem ser implementadas futuramente, caso ainda não estejam disponíveis no sistema.*
+
+## Fontes de dados
+
+Para desenvolver o sistema e reunir as informações sobre os pontos de coleta, a equipe utilizou como referência o site oficial da Secretaria de Estado do Meio Ambiente do Distrito Federal (SEMA-DF).
+
+**Fonte principal:**
+
+- Secretaria de Estado do Meio Ambiente do Distrito Federal (SEMA-DF): https://www.sema.df.gov.br/pontos-de-coleta
+
+As informações foram utilizadas como base para identificar os locais de recebimento de resíduos eletroeletrônicos no Distrito Federal.
+
+**Data da pesquisa:** [Inserir a data da pesquisa].
+
+## Dificuldades encontradas e aprendizados
+
+Durante o desenvolvimento do projeto, a equipe encontrou desafios relacionados à integração das diferentes partes do sistema, à organização das informações e à divisão das tarefas entre os integrantes.
+
+Também foi necessário compreender melhor como funciona a comunicação entre Front-end, Back-end e Banco de Dados.
+
+Com o desenvolvimento do projeto, a equipe aprendeu a trabalhar em conjunto, organizar melhor as atividades, pesquisar informações confiáveis e aplicar na prática os conhecimentos adquiridos em programação e desenvolvimento web.
+
+## Possíveis melhorias futuras
+
+Como melhorias futuras, o sistema poderá receber novas funcionalidades para oferecer uma experiência ainda melhor aos usuários, como:
+
+- Implementação de um mapa interativo com a localização dos pontos de coleta.
+- Adição de filtros por região administrativa.
+- Atualização periódica dos endereços e informações dos pontos.
+- Inclusão de novos pontos de coleta.
+- Criação de uma área administrativa para cadastrar, editar e excluir pontos.
+- Melhorias na acessibilidade e na responsividade do site.
+- Inclusão de informações sobre quais tipos de materiais são aceitos em cada local.
+
+## Considerações finais
+
+O desenvolvimento deste projeto permitiu à equipe colocar em prática conhecimentos de programação e desenvolvimento de sistemas, além de trabalhar com um problema real da sociedade.
+
+A proposta é contribuir para a conscientização ambiental e facilitar o acesso da população do Distrito Federal a informações sobre o descarte correto de resíduos eletrônicos.
+
+---
+
+**Projeto desenvolvido por:** [Nome da equipe]  
+**Local:** Distrito Federal - Brasília  
+**Ano:** 2026
 Localizador de pontos de coleta de lixo eletrônico no Distrito Federal.
 
 - **Front-end:** HTML, CSS e JavaScript (pasta `frontend/`)
