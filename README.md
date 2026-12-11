@@ -22,7 +22,7 @@ O sistema busca facilitar o acesso a essas informações, reunindo dados sobre o
 
 ## Funcionalidades do sistema
 
-### Funcionalidades obrigatórias
+### Funcionalidades 
 
 - Exibição dos pontos de coleta de lixo eletrônico no Distrito Federal.
 - Apresentação das informações dos locais de coleta.
