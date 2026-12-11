@@ -5,10 +5,6 @@
 
 O projeto consiste no desenvolvimento de um site que tem como objetivo facilitar a localização de pontos de coleta de lixo eletrônico no Distrito Federal, incentivando o descarte correto desses materiais e contribuindo para a preservação do meio ambiente.
 
-**Nome da equipe:** [Nome da equipe]
-
-**Nome do sistema:** [Nome do sistema]
-
 ### Integrantes e funções
 
 | Integrante | Responsabilidade |
@@ -53,7 +49,6 @@ Para desenvolver o sistema e reunir as informações sobre os pontos de coleta, 
 
 As informações foram utilizadas como base para identificar os locais de recebimento de resíduos eletroeletrônicos no Distrito Federal.
 
-**Data da pesquisa:** [Inserir a data da pesquisa].
 
 ## Dificuldades encontradas e aprendizados
 
@@ -74,23 +69,6 @@ Como melhorias futuras, o sistema poderá receber novas funcionalidades para ofe
 - Criação de uma área administrativa para cadastrar, editar e excluir pontos.
 - Melhorias na acessibilidade e na responsividade do site.
 - Inclusão de informações sobre quais tipos de materiais são aceitos em cada local.
-
-## Considerações finais
-
-O desenvolvimento deste projeto permitiu à equipe colocar em prática conhecimentos de programação e desenvolvimento de sistemas, além de trabalhar com um problema real da sociedade.
-
-A proposta é contribuir para a conscientização ambiental e facilitar o acesso da população do Distrito Federal a informações sobre o descarte correto de resíduos eletrônicos.
-
----
-
-**Projeto desenvolvido por:** [Nome da equipe]  
-**Local:** Distrito Federal - Brasília  
-**Ano:** 2026
-Localizador de pontos de coleta de lixo eletrônico no Distrito Federal.
-
-- **Front-end:** HTML, CSS e JavaScript (pasta `frontend/`)
-- **Back-end:** API em Python com FastAPI (pasta `api/`)
-- **Banco:** SQLite com SQLAlchemy (pode trocar por MySQL)
 
 ## Como rodar
 
