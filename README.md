@@ -11,7 +11,7 @@ O projeto consiste no desenvolvimento de um site que tem como objetivo facilitar
 |---|---|
 | Emilly Alves | Documentação do projeto |
 | Leticia Castro | Desenvolvimento Front-end |
-| David William | Desenvolvimento Back-end |
+| David Willian | Desenvolvimento Back-end |
 | Filipe Farias | Desenvolvimento do Banco de Dados |
 
 ## Problema que o sistema resolve
