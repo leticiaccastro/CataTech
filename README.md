@@ -1,6 +1,74 @@
 # CataTech ♻️
 
-Localizador de pontos de coleta de lixo eletrônico no Distrito Federal.
+## Sobre o projeto
+
+O projeto consiste no desenvolvimento de um site que tem como objetivo facilitar a localização de pontos de coleta de lixo eletrônico no Distrito Federal, incentivando o descarte correto desses materiais e contribuindo para a preservação do meio ambiente.
+
+### Integrantes e funções
+
+| Integrante | Responsabilidade |
+|---|---|
+| Emilly Alves | Documentação do projeto |
+| Leticia Castro | Desenvolvimento Front-end |
+| David William | Desenvolvimento Back-end |
+| Filipe Farias | Desenvolvimento do Banco de Dados |
+
+## Problema que o sistema resolve
+
+O descarte incorreto de lixo eletrônico é um problema ambiental, pois equipamentos como celulares, pilhas, computadores e outros eletrônicos podem conter materiais prejudiciais ao meio ambiente. Muitas pessoas não sabem onde encontrar locais adequados para realizar esse descarte no Distrito Federal.
+
+O sistema busca facilitar o acesso a essas informações, reunindo dados sobre os pontos de coleta em um único site, tornando a busca mais simples e incentivando práticas sustentáveis.
+
+## Funcionalidades do sistema
+
+### Funcionalidades obrigatórias
+
+- Exibição dos pontos de coleta de lixo eletrônico no Distrito Federal.
+- Apresentação das informações dos locais de coleta.
+- Consulta dos endereços dos pontos disponíveis.
+- Organização das informações para facilitar a navegação do usuário.
+
+### Funcionalidades extras
+
+- Filtro de pontos de coleta por região administrativa.
+- Campo de pesquisa para encontrar locais específicos.
+- Integração com mapas para facilitar a localização.
+- Exibição de horários de funcionamento.
+- Layout responsivo para celulares, tablets e computadores.
+
+*Observação: as funcionalidades extras podem ser implementadas futuramente, caso ainda não estejam disponíveis no sistema.*
+
+## Fontes de dados
+
+Para desenvolver o sistema e reunir as informações sobre os pontos de coleta, a equipe utilizou como referência o site oficial da Secretaria de Estado do Meio Ambiente do Distrito Federal (SEMA-DF).
+
+**Fonte principal:**
+
+- Secretaria de Estado do Meio Ambiente do Distrito Federal (SEMA-DF): https://www.sema.df.gov.br/pontos-de-coleta
+
+As informações foram utilizadas como base para identificar os locais de recebimento de resíduos eletroeletrônicos no Distrito Federal.
+
+
+## Dificuldades encontradas e aprendizados
+
+Durante o desenvolvimento do projeto, a equipe encontrou desafios relacionados à integração das diferentes partes do sistema, à organização das informações e à divisão das tarefas entre os integrantes.
+
+Também foi necessário compreender melhor como funciona a comunicação entre Front-end, Back-end e Banco de Dados.
+
+Com o desenvolvimento do projeto, a equipe aprendeu a trabalhar em conjunto, organizar melhor as atividades, pesquisar informações confiáveis e aplicar na prática os conhecimentos adquiridos em programação e desenvolvimento web.
+
+## Possíveis melhorias futuras
+
+Como melhorias futuras, o sistema poderá receber novas funcionalidades para oferecer uma experiência ainda melhor aos usuários, como:
+
+- Implementação de um mapa interativo com a localização dos pontos de coleta.
+- Adição de filtros por região administrativa.
+- Atualização periódica dos endereços e informações dos pontos.
+- Inclusão de novos pontos de coleta.
+- Criação de uma área administrativa para cadastrar, editar e excluir pontos.
+- Melhorias na acessibilidade e na responsividade do site.
+- Inclusão de informações sobre quais tipos de materiais são aceitos em cada local.
+
 
 - **Front-end:** HTML, CSS e JavaScript (pasta `frontend/`)
 - **Back-end:** API em Python com FastAPI (pasta `api/`)
@@ -84,6 +152,7 @@ frontend/
   js/main.js             # funções comuns (menu, toast, fetch)
   js/listar_pontos.js    # lista e filtros da página inicial
   js/cadastrar_ponto.js  # formulário e gerenciamento
+
 ```
 <img width="1919" height="902" alt="Captura de tela 2026-12-11 140948" src="https://github.com/user-attachments/assets/b947dd85-fd92-4d4c-b72e-651ff84c53be" />
 <img width="1919" height="909" alt="Captura de tela 2026-12-11 140941" src="https://github.com/user-attachments/assets/88991154-eedd-49ae-90be-d606bc770179" />
