@@ -2,5 +2,4 @@ fastapi>=0.110
 uvicorn[standard]>=0.27
 SQLAlchemy>=2.0,<3.0
 python-dotenv
-# Só é necessário se for usar MySQL em vez de SQLite:
-PyMySQL
+
